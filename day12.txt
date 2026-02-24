@@ -1,0 +1,83 @@
+1. A table orders has a column total_amount stored as VARCHAR. Write a query to convert it to DECIMAL and calculate the sum of all orders.
+Input:
+order_id  total_amount
+1        '150.75'
+2        '200.50'
+3        '89.99'
+
+
+ans::SELECT SUM(CAST(total_amount AS DECIMAL(5,2))) AS total_sum
+FROM orders;
+---------------------------------------------------------------------------------------------------------------------
+2.Write a query to display the department and average salary of departments:
+
+Where average salary is greater or equal to than 50000
+
+Only include employees with experience greater than 2 years
+
+Sort the result by average salary in descending order
+
+ans::CREATE TABLE Employee(
+  emp_id INT Primary Key,
+  emp_name VARCHAR(30),
+  department VARCHAR(30),
+  salary INT,
+  experience INT
+);
+INSERT INTO Employee(emp_id,emp_name,department,salary,experience)
+VALUES(1,'Asha','IT',60000,3),
+(2,'Ravi','IT',40000,1),
+(3,'Meena','HR',55000,4),
+(4,'Kiran','HR',45000,3),
+(5,'John','Sales',70000,5),
+(6,'Sara','Sales',30000,2);
+
+SELECT * FROM Employee;
+
+SELECT department,AVG(salary) AS avg_salary
+FROM Employee
+WHERE experience>2
+GROUP BY department
+HAVING avg_salary>=50000
+ORDER BY avg_salary DESC;
+-----------------------------------------------------------------------------------------------
+3.Write a query to display:
+
+customer_id
+
+total number of orders
+
+total order amount
+
+Conditions:
+
+Only include customers whose total order amount is greater than 10000
+
+Sort by total amount in descending order
+
+If two customers have the same total amount, sort by customer_id ascending
+
+
+ans::CREATE TABLE order(
+  order_id INT Primary Key,
+  customer_id INT,
+  amount INT,
+  order_date DATE
+);
+INSERT INTO order(order_id,customer_id,amount,order_date)
+VALUES(1,101,4000,2024-01-10),
+(2,102,7000,2024-01-12),
+(3,101,8000,2024-02-10),
+(4,103,3000,2024-03-11),
+(5,102,5000,2024-03-15);
+SELECT * FROM order;
+
+SELECT customer_id,
+COUNT(order_id) AS total_order,
+SUM(amount) AS total_amount
+FROM order
+GROUP BY customer_id
+HAVING SUM(amount)>10000
+ORDER BY total_amount DESC,customer_id ASC;
+
+
